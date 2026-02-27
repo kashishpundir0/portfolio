@@ -1,21 +1,12 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import videoBg from "../assets/bg-video.mp4";
 
 const Welcome = () => {
     const navigate = useNavigate();
 
     return (
-        <div className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
-            {/* Background Video */}
-            <video
-                autoPlay loop muted playsInline
-                className="absolute z-0 w-full h-full object-cover opacity-50 brightness-[0.4]"
-            >
-                <source src={videoBg} type="video/mp4" />
-            </video>
-
+        <div className="relative h-screen w-full flex items-center justify-center overflow-hidden">
             {/* Content Overlay */}
             <div className="relative z-10 text-center px-4">
                 <motion.h1

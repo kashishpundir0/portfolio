@@ -6,7 +6,6 @@ import Project from './pages/Project';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Navbar from './component/Navbar';
-import videoBg from "./assets/bg-video.mp4";
 import { Toaster } from 'react-hot-toast';
 
 function App() {
@@ -14,51 +13,51 @@ function App() {
   const isWelcomePage = location.pathname === "/";
 
   return (
-    <main className='relative min-h-screen w-full bg-neutral-950 text-white overflow-x-hidden'>
+    <div className="relative min-h-screen w-full bg-black">
 
-      {/* 🎬 GLOBAL VIDEO BACKGROUND - Plays on every page */}
-      <div className="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+      {/* LAYER 1: THE VIDEO (Bottom Layer) */}
+      <div className="fixed inset-0 w-full h-full z-0 pointer-events-none">
         <video
           autoPlay
           loop
           muted
           playsInline
-          key="global-video" // Keeps video playing during route changes
-          className={`w-full h-full object-cover transition-all duration-1000 ${isWelcomePage ? 'opacity-60 brightness-[0.6]' : 'opacity-30 brightness-[0.4]'
+          className={`w-full h-full object-cover transition-opacity duration-1000 ${isWelcomePage ? 'opacity-60' : 'opacity-30'
             }`}
         >
-          <source src={videoBg} type="video/mp4" />
+          <source src="/bg-video.mp4" type="video/mp4" />
         </video>
-        {/* Dark Gradient Overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none"></div>
+        {/* Dark overlay for text contrast */}
+        <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
-      {!isWelcomePage && <Navbar />}
+      {/* LAYER 2: THE CONTENT (Top Layer) */}
+      <div className="relative z-10 w-full min-h-screen flex flex-col">
+        {!isWelcomePage && <Navbar />}
 
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Welcome />} />
-          <Route path="/home" element={<PageWrapper><Home /></PageWrapper>} />
-          <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
-          <Route path="/project" element={<PageWrapper><Project /></PageWrapper>} />
-          <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
-          <Route path="*" element={<Welcome />} />
-        </Routes>
-      </AnimatePresence>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Welcome />} />
+            <Route path="/home" element={<PageWrapper><Home /></PageWrapper>} />
+            <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
+            <Route path="/project" element={<PageWrapper><Project /></PageWrapper>} />
+            <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
+          </Routes>
+        </AnimatePresence>
+      </div>
 
       <Toaster position="bottom-right" />
-    </main>
+    </div>
   );
 }
 
-// Cinematic transition wrapper
 const PageWrapper = ({ children }) => (
   <motion.div
-    initial={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
-    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-    exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
-    transition={{ duration: 0.8, ease: "easeInOut" }}
-    className="pt-24 min-h-screen"
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -10 }}
+    transition={{ duration: 0.5 }}
+    className="pt-32 pb-10 px-4 md:px-10"
   >
     {children}
   </motion.div>
